@@ -1,0 +1,75 @@
+:root {
+  /* DevUp Official Brand Palette */
+  --bg-dark: #080B14;
+  --bg-navy: #0A1438;
+  --cobalt: #1530FF;
+  --cobalt-hover: #2541FF;
+  --cyan: #00D4FF;
+  --ink-light: #F4F7FC;
+  --ink-muted: #A6B3CC;
+  --border-dark: rgba(166, 179, 204, 0.16);
+  --surface-glass: rgba(10, 20, 56, 0.72);
+
+  /* Brand Guidelines Typography */
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-serif-accent: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Fluid height-aware scales */
+  --text-heading: clamp(2.1rem, min(4.2vw, 6.2dvh), 3.75rem);
+  --text-body: clamp(0.95rem, 1.15vw, 1.0625rem);
+  --text-sm: 0.875rem;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: var(--ink-light);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
