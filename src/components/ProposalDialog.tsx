@@ -95,6 +95,7 @@ export function ProposalDialog({ open, onClose }: ProposalDialogProps) {
                   id="proposal-name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   required
                   placeholder="Seu nome"
                   value={name}
@@ -107,6 +108,7 @@ export function ProposalDialog({ open, onClose }: ProposalDialogProps) {
                   id="proposal-email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   placeholder="voce@empresa.com.br"
                   value={email}

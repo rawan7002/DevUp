@@ -50,8 +50,10 @@ export function DevUpScene3D({ reducedMotion }: DevUpScene3DProps) {
     const width = container.clientWidth || window.innerWidth;
     const height = container.clientHeight || window.innerHeight;
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
-    camera.position.set(0, 0, reducedMotion ? 5.6 : 9.2);
+    const aspect = width / height;
+    const baseZ = aspect < 0.75 ? 9.6 : aspect < 1.0 ? 7.8 : 5.6;
+    const camera = new THREE.PerspectiveCamera(42, aspect, 0.1, 100);
+    camera.position.set(0, 0, reducedMotion ? baseZ : baseZ + 3.4);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -274,16 +276,20 @@ export function DevUpScene3D({ reducedMotion }: DevUpScene3DProps) {
       const targetScroll = Math.min(1.5, window.scrollY / heroHeight);
       currentScroll += (targetScroll - currentScroll) * 0.09;
 
-      // Camera entrance + scroll zoom
-      const baseZ = 5.6;
+      // Camera entrance + scroll zoom (responsive distance for portrait mobile)
+      const curAspect = camera.aspect;
+      const responsiveBaseZ = curAspect < 0.75 ? 9.6 : curAspect < 1.0 ? 7.8 : 5.6;
+      const logoBaseY = curAspect < 0.75 ? 0.9 : curAspect < 1.0 ? 0.55 : 0;
+      const startZ = responsiveBaseZ + 3.4;
+
       camera.position.z = reducedMotion
-        ? baseZ
-        : 9.2 - easeOut * (9.2 - baseZ) + currentScroll * 2.2;
+        ? responsiveBaseZ
+        : startZ - easeOut * (startZ - responsiveBaseZ) + currentScroll * 2.2;
       camera.position.y = reducedMotion ? 0 : -currentScroll * 0.65;
 
       // Logo 3D rotation & scroll depth
       const idleFloat = reducedMotion ? 0 : Math.sin(elapsed * 1.1) * 0.06;
-      logoGroup.position.y = idleFloat;
+      logoGroup.position.y = logoBaseY + idleFloat;
       logoGroup.rotation.y = reducedMotion
         ? 0
         : (1 - easeOut) * -0.9 + currentMouseX * 0.28 + currentScroll * 0.6;

@@ -32,8 +32,8 @@ export function LogoFollower3D({ reducedMotion }: LogoFollower3DProps) {
 
       // Gently glides from side to side across the margins as the page scrolls
       const isCompact = vw < 680;
-      const size = isCompact ? 54 : 84;
-      const edgePad = isCompact ? 14 : 36;
+      const size = isCompact ? 46 : 84;
+      const edgePad = isCompact ? 12 : 36;
       const travelX = Math.max(0, vw - size - edgePad * 2);
 
       // Smooth cosine wave: starts on right, glides to left, then back right across the page
@@ -41,8 +41,8 @@ export function LogoFollower3D({ reducedMotion }: LogoFollower3DProps) {
       const posX = edgePad + wave * travelX;
 
       // Gentle vertical position anchored in the viewport with subtle sine float
-      const floatY = Math.sin(now * 0.0014) * 10;
-      const posY = vh * (isCompact ? 0.16 : 0.24) + currentRatio * (vh * 0.42) + floatY;
+      const floatY = Math.sin(now * 0.0014) * (isCompact ? 6 : 10);
+      const posY = vh * (isCompact ? 0.12 : 0.24) + currentRatio * (vh * (isCompact ? 0.52 : 0.42)) + floatY;
 
       // 3D rotation synced to scroll progress + horizontal velocity
       const rotY = currentRatio * 720 + Math.sin(now * 0.001) * 16;
@@ -50,7 +50,7 @@ export function LogoFollower3D({ reducedMotion }: LogoFollower3DProps) {
       const scale = 0.55 + currentShow * 0.45;
 
       wrapper.style.transform = `translate3d(${posX.toFixed(1)}px, ${posY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-      wrapper.style.opacity = (currentShow * (isCompact ? 0.5 : 0.78)).toFixed(3);
+      wrapper.style.opacity = (currentShow * (isCompact ? 0.34 : 0.78)).toFixed(3);
       rig.style.transform = `rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg)`;
     };
 

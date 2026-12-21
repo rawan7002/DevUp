@@ -8,9 +8,11 @@ import {
   Instagram,
   LayoutGrid,
   Mail,
+  Menu,
   MessageCircle,
   Phone,
   Smartphone,
+  X,
 } from 'lucide-react';
 import { DevUpScene3D } from './components/DevUpScene3D';
 import { DevUpMark } from './components/Logo3D';
@@ -125,6 +127,7 @@ export function App() {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
 
   const [name, setName] = useState('');
@@ -215,6 +218,7 @@ export function App() {
 
   const handleAnchorClick = (event: MouseEvent<HTMLAnchorElement>, targetId: string) => {
     event.preventDefault();
+    setMenuOpen(false);
     const target = document.getElementById(targetId);
     if (!target) return;
 
@@ -296,7 +300,52 @@ export function App() {
             Iniciar projeto
             <ArrowUpRight size={16} aria-hidden="true" />
           </button>
+
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          </button>
         </div>
+
+        <nav
+          id="mobile-nav"
+          className={`mobile-drawer${menuOpen ? ' is-open' : ''}`}
+          aria-label="Menu mobile"
+          aria-hidden={!menuOpen}
+        >
+          <a href="#solucoes" onClick={(e) => handleAnchorClick(e, 'solucoes')}>
+            Soluções
+          </a>
+          <a href="#projetos" onClick={(e) => handleAnchorClick(e, 'projetos')}>
+            Projetos
+          </a>
+          <a href="#processo" onClick={(e) => handleAnchorClick(e, 'processo')}>
+            Processo
+          </a>
+          <a href="#faq" onClick={(e) => handleAnchorClick(e, 'faq')}>
+            Perguntas frequentes
+          </a>
+          <a href="#contato" onClick={(e) => handleAnchorClick(e, 'contato')}>
+            Contato
+          </a>
+          <button
+            type="button"
+            className="btn-primary mobile-drawer-cta"
+            onClick={() => {
+              setMenuOpen(false);
+              setDialogOpen(true);
+            }}
+          >
+            Iniciar projeto
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </button>
+        </nav>
       </header>
 
       <main id="topo">
@@ -530,6 +579,7 @@ export function App() {
                         id="contact-name"
                         name="name"
                         type="text"
+                        autoComplete="name"
                         required
                         placeholder="Seu nome"
                         value={name}
@@ -542,6 +592,7 @@ export function App() {
                         id="contact-email"
                         name="email"
                         type="email"
+                        autoComplete="email"
                         required
                         placeholder="voce@empresa.com.br"
                         value={email}

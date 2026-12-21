@@ -36,13 +36,64 @@
   left: 0;
   right: 0;
   z-index: 50;
-  padding-block: 1.15rem;
-  background-color: rgba(8, 11, 20, 0.35);
+  padding-top: calc(1.05rem + env(safe-area-inset-top));
+  padding-bottom: 1.05rem;
+  background-color: rgba(8, 11, 20, 0.55);
   border-bottom: 1px solid transparent;
   transition:
     background-color 220ms var(--ease-out),
     border-color 220ms var(--ease-out),
     padding 220ms var(--ease-out);
+}
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--border-dark);
+  background-color: rgba(10, 20, 56, 0.65);
+  color: var(--ink-light);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 180ms var(--ease-out);
+}
+
+.nav-toggle:hover {
+  border-color: var(--cyan);
+}
+
+.mobile-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem clamp(1.25rem, 4vw, 3rem) 1.5rem;
+  background-color: rgba(8, 11, 20, 0.98);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.mobile-drawer.is-open {
+  display: flex;
+}
+
+.mobile-drawer a {
+  padding-block: 0.9rem;
+  border-bottom: 1px solid rgba(166, 179, 204, 0.1);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink-light);
+  transition: color 180ms var(--ease-out);
+}
+
+.mobile-drawer a:hover {
+  color: var(--cyan);
+}
+
+.mobile-drawer-cta {
+  margin-top: 1rem;
+  width: 100%;
+  min-height: 48px;
 }
 
 .scroll-progress-bar {
@@ -555,8 +606,8 @@
 /* Discreet Floating WhatsApp Action */
 .whatsapp-fab {
   position: fixed;
-  right: clamp(1rem, 2.5vw, 1.75rem);
-  bottom: clamp(1rem, 2.5vw, 1.75rem);
+  right: max(1rem, calc(1rem + env(safe-area-inset-right)));
+  bottom: max(1rem, calc(1rem + env(safe-area-inset-bottom)));
   z-index: 44;
   display: inline-flex;
   align-items: center;
@@ -676,7 +727,9 @@
 .form-field select,
 .form-field textarea {
   width: 100%;
+  min-height: 46px;
   padding: 0.75rem 0.9rem;
+  font-size: 1rem;
   background-color: #0C1329;
   border: 1px solid var(--border-dark);
   border-radius: 6px;
@@ -726,7 +779,8 @@
 /* Footer */
 .footer {
   border-top: 1px solid var(--border-dark);
-  padding-block: 2rem;
+  padding-top: 2rem;
+  padding-bottom: calc(2.25rem + env(safe-area-inset-bottom));
   background-color: #06080F;
 }
 
@@ -836,7 +890,9 @@
 .dialog-field select,
 .dialog-field textarea {
   width: 100%;
+  min-height: 46px;
   padding: 0.72rem 0.9rem;
+  font-size: 1rem;
   background-color: var(--bg-navy);
   border: 1px solid var(--border-dark);
   border-radius: 6px;
@@ -887,14 +943,35 @@
   }
 }
 
-@media (max-width: 680px) {
-  .logo-follower-3d {
-    width: 54px;
-    height: 54px;
+@media (max-width: 768px) {
+  .nav-menu,
+  .nav-cta {
+    display: none;
   }
 
-  .nav-menu {
-    display: none;
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .hero-section {
+    padding-top: 6.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.55rem, 11vw, 3.6rem);
+    line-height: 0.94;
+  }
+
+  .section {
+    padding-block: 3.75rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .logo-follower-3d {
+    width: 46px;
+    height: 46px;
   }
 
   .whatsapp-fab span {
@@ -902,11 +979,42 @@
   }
 
   .whatsapp-fab {
-    padding: 0.8rem;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
   }
 
   .form-row,
   .dialog-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-channels {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-meta {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn-primary,
+  .hero-actions .btn-ghost,
+  .form-submit {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
