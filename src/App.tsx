@@ -9,7 +9,6 @@ import {
   LayoutGrid,
   Mail,
   Menu,
-  MessageCircle,
   Phone,
   Smartphone,
   X,
@@ -18,8 +17,19 @@ import { DevUpScene3D } from './components/DevUpScene3D';
 import { DevUpMark } from './components/Logo3D';
 import { LogoFollower3D } from './components/LogoFollower3D';
 import { ProposalDialog } from './components/ProposalDialog';
+import { ScopeEstimator } from './components/ScopeEstimator';
 import { TechAtmosphereCanvas } from './components/TechAtmosphereCanvas';
+import { WhatsAppAssistant } from './components/WhatsAppAssistant';
 import './App.css';
+
+const WHATSAPP_NUMBER = '5511968406653';
+
+const TRUST_PILLARS = [
+  { title: 'Entregas semanais', detail: 'Acompanhamento real em link de homologação' },
+  { title: 'Código 100% seu', detail: 'Repositório e infraestrutura sob sua titularidade' },
+  { title: 'Atendimento direto', detail: 'Conversa sem intermediários com quem constrói' },
+  { title: 'Pronto para celular', detail: 'Ergonomia pensada para desktop e mobile' },
+];
 
 const SOLUTIONS = [
   {
@@ -70,6 +80,15 @@ const CASES = [
       'App para motoristas com captura de comprovante fotográfico, assinatura na tela e envio automático ao recuperar sinal.',
     metric: '14 mil entregas registradas por dia',
     visual: 'mobile',
+  },
+  {
+    client: 'Ateliê Solar',
+    area: 'Catálogo Online Interativo',
+    title: 'Vitrine digital com escolha de variações e pedido pronto no WhatsApp',
+    description:
+      'Catálogo leve e instantâneo onde clientes filtram coleções, montam o carrinho e enviam o pedido organizado direto para o atendimento.',
+    metric: '+42% de conversão em pedidos pelo WhatsApp',
+    visual: 'catalog',
   },
   {
     client: 'Núcleo Saúde',
@@ -258,6 +277,10 @@ export function App() {
     `Nome: ${name}\nE-mail: ${email}\nEscopo: ${scope}\n\nDetalhes:\n${details || 'Sem detalhes adicionais.'}`,
   )}`;
 
+  const contactWhatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    `Olá, DevUp! Meu nome é ${name} (${email}).\nTenho interesse em: ${scope}.\n\nDetalhes: ${details || 'Gostaria de conversar sobre o projeto.'}`,
+  )}`;
+
   return (
     <div className="site-root">
       <TechAtmosphereCanvas reducedMotion={reducedMotion} />
@@ -280,6 +303,9 @@ export function App() {
           <nav className="nav-menu" aria-label="Navegação principal">
             <a href="#solucoes" onClick={(e) => handleAnchorClick(e, 'solucoes')}>
               Soluções
+            </a>
+            <a href="#simulador" onClick={(e) => handleAnchorClick(e, 'simulador')}>
+              Simular
             </a>
             <a href="#projetos" onClick={(e) => handleAnchorClick(e, 'projetos')}>
               Projetos
@@ -321,6 +347,9 @@ export function App() {
         >
           <a href="#solucoes" onClick={(e) => handleAnchorClick(e, 'solucoes')}>
             Soluções
+          </a>
+          <a href="#simulador" onClick={(e) => handleAnchorClick(e, 'simulador')}>
+            Simular projeto
           </a>
           <a href="#projetos" onClick={(e) => handleAnchorClick(e, 'projetos')}>
             Projetos
@@ -364,11 +393,11 @@ export function App() {
               </p>
               <div className="hero-actions">
                 <a
-                  href="#contato"
+                  href="#simulador"
                   className="btn-primary"
-                  onClick={(e) => handleAnchorClick(e, 'contato')}
+                  onClick={(e) => handleAnchorClick(e, 'simulador')}
                 >
-                  Iniciar projeto
+                  Simular meu projeto
                   <ArrowUpRight size={18} aria-hidden="true" />
                 </a>
                 <a
@@ -380,6 +409,18 @@ export function App() {
                 </a>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Architectural Trust Strip */}
+        <section className="trust-band" aria-label="Diferenciais DevUp">
+          <div className="container trust-grid">
+            {TRUST_PILLARS.map((pillar) => (
+              <div key={pillar.title} className="trust-item">
+                <strong>{pillar.title}</strong>
+                <span>{pillar.detail}</span>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -412,10 +453,34 @@ export function App() {
                         <li key={del}>{del}</li>
                       ))}
                     </ul>
+                    <a
+                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                        `Olá, DevUp! Tenho interesse em ${item.title} para o meu negócio. Podemos conversar?`,
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="solution-cta"
+                    >
+                      Quero isso no meu negócio
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
                   </article>
                 );
               })}
             </div>
+          </div>
+        </section>
+
+        {/* Interactive Scope Estimator */}
+        <section id="simulador" className="section section-estimator">
+          <div className="container">
+            <div className="section-header reveal">
+              <h2>Monte sua ideia em 30 segundos</h2>
+              <p>
+                Escolha o formato e o nível ideal para o seu momento. Você vê o prazo médio na hora e pode enviar o resumo direto para o nosso WhatsApp.
+              </p>
+            </div>
+            <ScopeEstimator />
           </div>
         </section>
 
@@ -552,9 +617,17 @@ export function App() {
                     Obrigado, {name}. Clique abaixo para enviar os detalhes sobre {scope.toLowerCase()} para devup.sergipe@gmail.com e retornaremos para {email}.
                   </p>
                   <div className="hero-actions">
-                    <a href={mailtoHref} className="btn-primary">
-                      Enviar por e-mail
+                    <a
+                      href={contactWhatsappHref}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-primary"
+                    >
+                      Enviar no WhatsApp
                       <ArrowUpRight size={18} aria-hidden="true" />
+                    </a>
+                    <a href={mailtoHref} className="btn-ghost">
+                      Enviar por e-mail
                     </a>
                     <button
                       type="button"
@@ -566,7 +639,7 @@ export function App() {
                         setDetails('');
                       }}
                     >
-                      Enviar nova mensagem
+                      Nova mensagem
                     </button>
                   </div>
                 </div>
@@ -665,16 +738,7 @@ export function App() {
         </div>
       </footer>
 
-      <a
-        href="https://wa.me/5511968406653"
-        target="_blank"
-        rel="noreferrer"
-        className={`whatsapp-fab${scrolled ? ' is-visible' : ''}`}
-        aria-label="Falar com a DevUp no WhatsApp"
-      >
-        <MessageCircle size={20} aria-hidden="true" />
-        <span>WhatsApp</span>
-      </a>
+      <WhatsAppAssistant visible={scrolled} />
 
       <ProposalDialog open={dialogOpen} onClose={() => setDialogOpen(false)} />
     </div>
@@ -682,6 +746,35 @@ export function App() {
 }
 
 function CasePreview({ type }: { type: string }) {
+  if (type === 'catalog') {
+    return (
+      <svg viewBox="0 0 560 360" className="case-svg" aria-hidden="true">
+        <rect width="560" height="360" rx="12" fill="#060912" />
+        <rect x="28" y="24" width="504" height="312" rx="10" fill="#0C142C" stroke="#1D2C54" />
+        <rect x="48" y="44" width="170" height="16" rx="4" fill="#F4F7FC" />
+        <rect x="404" y="42" width="108" height="22" rx="6" fill="#1530FF" />
+        <rect x="48" y="84" width="144" height="160" rx="8" fill="#080B14" stroke="#1D2C54" />
+        <rect x="62" y="98" width="116" height="84" rx="6" fill="#111C3D" />
+        <rect x="62" y="194" width="78" height="10" rx="3" fill="#F4F7FC" />
+        <rect x="62" y="214" width="54" height="12" rx="3" fill="#00D4FF" />
+
+        <rect x="208" y="84" width="144" height="160" rx="8" fill="#080B14" stroke="#00D4FF" strokeWidth="1.5" />
+        <rect x="222" y="98" width="116" height="84" rx="6" fill="#1530FF" opacity="0.28" />
+        <rect x="222" y="194" width="88" height="10" rx="3" fill="#F4F7FC" />
+        <rect x="222" y="214" width="60" height="12" rx="3" fill="#00D4FF" />
+
+        <rect x="368" y="84" width="144" height="160" rx="8" fill="#080B14" stroke="#1D2C54" />
+        <rect x="382" y="98" width="116" height="84" rx="6" fill="#111C3D" />
+        <rect x="382" y="194" width="72" height="10" rx="3" fill="#F4F7FC" />
+        <rect x="382" y="214" width="52" height="12" rx="3" fill="#00D4FF" />
+
+        <rect x="48" y="264" width="464" height="48" rx="8" fill="#080B14" stroke="#1530FF" />
+        <rect x="68" y="282" width="160" height="12" rx="3" fill="#A6B3CC" />
+        <rect x="372" y="274" width="124" height="28" rx="6" fill="#00D4FF" />
+      </svg>
+    );
+  }
+
   if (type === 'web') {
     return (
       <svg viewBox="0 0 560 360" className="case-svg" aria-hidden="true">

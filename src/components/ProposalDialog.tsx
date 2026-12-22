@@ -37,6 +37,10 @@ export function ProposalDialog({ open, onClose }: ProposalDialogProps) {
     `Nome: ${name}\nE-mail: ${email}\nEscopo: ${scope}\n\nResumo:\n${message || 'Sem detalhes adicionais.'}`,
   )}`;
 
+  const whatsappHref = `https://wa.me/5511968406653?text=${encodeURIComponent(
+    `Olá, DevUp! Meu nome é ${name} (${email}).\nQuero orçamento para: ${scope}.\n\nResumo: ${message || 'Podemos conversar sobre o projeto?'}`,
+  )}`;
+
   return (
     <dialog
       ref={dialogRef}
@@ -67,9 +71,17 @@ export function ProposalDialog({ open, onClose }: ProposalDialogProps) {
               Obrigado, {name}. Clique abaixo para encaminhar o escopo de {scope.toLowerCase()} para devup.sergipe@gmail.com e retornaremos para {email} em até 1 dia útil.
             </p>
             <div className="hero-actions">
-              <a href={mailtoHref} className="btn-cobalt">
-                Enviar por e-mail
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-cobalt"
+              >
+                Enviar no WhatsApp
                 <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+              <a href={mailtoHref} className="btn-ghost">
+                Enviar por e-mail
               </a>
               <button
                 type="button"
